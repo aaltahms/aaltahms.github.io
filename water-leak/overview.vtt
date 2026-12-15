@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.800
+Under a sink, labels identify a water sensor, LEDs, a controller, an XBee radio and a 9-volt battery.
+
+00:00:04.800 --> 00:00:06.600
+A drop lands on the probe. The indicators light up and the node sends a wireless alert.
+
+00:00:06.600 --> 00:00:11.200
+A USB receiver passes the message to a laptop dashboard displaying the node status and delivery statistics.
+
+00:00:11.200 --> 00:00:15.000
+The diagram shows the Kitchen and Basement nodes connected to a single receiver.
