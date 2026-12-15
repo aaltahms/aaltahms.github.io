@@ -1,59 +1,192 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Aymen Al-Tahmschi — Engineering Systems & Computing student. Software, digital hardware and systems projects with source code and verification evidence."><title>Aymen Al-Tahmschi | Engineering portfolio</title><link rel="stylesheet" href="style.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23182422'/%3E%3Ctext x='12' y='45' font-size='40' fill='%23d3fb83'%3EA%3C/text%3E%3C/svg%3E"><script src="motion.js" defer></script></head>
-<body><canvas id="signal-field" aria-hidden="true"></canvas><div class="ambient-light" aria-hidden="true"></div><a class="skip" href="#main">Skip to content</a><header><a class="wordmark" href="#">Aymen <span>Al-Tahmschi</span><i aria-hidden="true">↗</i></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#resumes">Resumes</a><a href="https://github.com/aaltahms">GitHub ↗</a><button id="motion-toggle" type="button" aria-pressed="false" hidden>Motion on</button></nav></header>
-<main id="main"><section class="hero"><div class="eyebrow"><span></span> ENGINEERING SYSTEMS & COMPUTING · UNIVERSITY OF GUELPH</div><div class="hero-stage"><div class="hero-title"><p class="hero-name">AYMEN AL-TAHMSCHI</p><h1>From the circuit.<br>To the <em>whole system.</em></h1><p class="hero-note">Software. Hardware. Everything between.</p></div><div class="system-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="glass-chip"><div class="chip-top">SYSTEM / 001 <span>↗</span></div><div class="chip-core">A<span>ENGINEER · BUILDER</span></div><div class="chip-bottom"><i></i> CONNECTING THE PIECES</div></div><span class="floating-label label-one">&lt;/&gt; SOFTWARE</span><span class="floating-label label-two">◇ DIGITAL LOGIC</span><span class="floating-label label-three">↗ SYSTEMS</span><div class="art-caption">SIGNAL FIELD / INTERACTIVE STUDY</div></div></div><div class="hero-bottom"><p>I'm Aymen. I build software tools, explore digital hardware, and work through the details that make systems reliable.</p><a class="button" href="#work">Explore my work <span>↓</span></a></div><div class="discipline"><span>01 / SOFTWARE</span><span>02 / DIGITAL HARDWARE</span><span>03 / SYSTEMS & SUPPORT</span></div></section>
-<section id="work" class="work"><div class="section-heading"><h2>Selected work</h2><span>BUILD · TEST · UNDERSTAND</span></div>
-<article class="featured leak-feature" id="water-leak" aria-labelledby="leak-title">
-  <div class="project-copy">
-    <p class="eyebrow">EMBEDDED SYSTEMS &amp; WIRELESS SENSING</p>
-    <h3 id="leak-title">Wireless leak detector</h3>
-    <p class="lead">Which room is leaking?</p>
-    <p>I built the JavaScript dashboard and integrated two battery-powered Arduino nodes for a team project at Guelph. When both sensors get wet, the dashboard names both rooms. Drying one sensor clears only its alert.</p>
-    <div class="stats" aria-label="Team test results">
-      <div><strong>48/48</strong><span>leaks located</span></div>
-      <div><strong>1.19 s</strong><span>median alert time</span></div>
-      <div><strong>99.7%</strong><span>message delivery</span></div>
-    </div>
-    <p class="stack">Arduino C++ · XBee S2C · ZigBee · Web Serial</p>
-    <div class="project-actions">
-      <a class="leak-demo" href="https://www.youtube.com/watch?v=pDxrRaRuCJU"><svg aria-hidden="true" width="13" height="14" viewBox="0 0 13 14"><path fill="currentColor" d="M1 0.8v12.4L12 7z"/></svg>Bench demo · 2:52<span aria-hidden="true">↗</span></a>
-      <a class="text-link" href="https://github.com/aaltahms/wireless-sensor-network-labs/tree/main/leak-detector">Code &amp; test data ↗</a>
-    </div>
-  </div>
-  <figure id="water-leak-intro">
-    <div class="leak-film-label"><span>Animated overview</span><a href="water-leak/intro.mp4" aria-label="Open the 15-second animated overview as a separate video">0:15 ↗</a></div>
-    <video controls playsinline preload="none" width="1280" height="720" poster="water-leak/intro.jpg" aria-label="Wireless leak detector, 15-second animated overview" aria-describedby="leak-description">
-      <source src="water-leak/intro.mp4" type="video/mp4">
-      <track kind="descriptions" srclang="en" label="English" src="water-leak/overview.vtt">
-      <a href="water-leak/intro.mp4">Open the 15-second overview</a>
-    </video>
-    <p id="leak-description" class="leak-description">Water touches a sensor strip. LEDs light up as the radio sends an alert to a USB receiver. A laptop dashboard displays the reporting room and message statistics.</p>
-    <figcaption>
-      <span>Jump to a moment in the bench demo</span>
-      <ol class="leak-chapters">
-        <li><a href="https://www.youtube.com/watch?v=pDxrRaRuCJU&amp;t=114s"><span>1:54</span>Kitchen</a></li>
-        <li><a href="https://www.youtube.com/watch?v=pDxrRaRuCJU&amp;t=126s"><span>2:06</span>Both rooms</a></li>
-        <li><a href="https://www.youtube.com/watch?v=pDxrRaRuCJU&amp;t=148s"><span>2:28</span>Basement</a></li>
-        <li><a href="https://www.youtube.com/watch?v=pDxrRaRuCJU&amp;t=156s"><span>2:36</span>All clear</a></li>
-      </ol>
-    </figcaption>
-  </figure>
-  <details>
-    <summary>How I tested the system <span aria-hidden="true">+</span></summary>
-    <div class="detail-grid">
-      <div><h4>Separating the two rooms</h4><p>At first, both nodes sent the same ID. Their overlapping sequence numbers looked like packet loss. I assigned distinct IDs and verified the dashboard tracked each room independently in eight simultaneous leak tests.</p></div>
-      <div><h4>Timing each alert</h4><p>I added a keypress marker for water contact and matched it to the next leak alert from that room. The median across 24 trials was 1.19 seconds, including sensor processing, wireless delivery and human timing uncertainty.</p></div>
-      <div><h4>Finding the range limit</h4><p>We received 1,149 of 1,152 messages in the final study. All three losses were routine check-ins beyond 40 m. All 48 leak alerts arrived and identified the correct room.</p></div>
-    </div>
-  </details>
-</article>
-<article class="featured reverse-lab-feature" id="voiceprep"><div class="project-copy"><p class="eyebrow">NEW / NATIVE AUDIO &amp; SIGNAL PROCESSING</p><h3>VoicePrep</h3><p class="lead">Prepare spoken audio<br>before or during a take.</p><p>Prepare a presentation or interview recording, monitor a microphone locally, or insert VoicePrep in an Audio Unit recording host. Reduce low rumble, control louder speech and keep sample peaks in check.</p><p class="result"><strong>Native Mac app + Audio Unit.</strong> Source-preserving WAV export, smoothed live controls and a 5 ms lookahead limiter. Apple’s Audio Unit validator and a real AVAudioEngine host pass locally.</p><p class="stack">C++ · Objective-C++ · AppKit · AVFoundation · Audio Unit</p><div class="project-actions"><a class="text-link" href="https://github.com/aaltahms/voiceprep/releases/tag/v0.1.0">Download app + plug-in ↗</a><a class="text-link" href="https://github.com/aaltahms/voiceprep">View source ↗</a></div></div><figure><img src="voiceprep.png" alt="VoicePrep native Mac app with an orange speech waveform, Original and Prepared listening controls, and rumble, leveling and gain sliders" width="2100" height="1624" loading="lazy"><figcaption>Actual native app · Open Speech Repository voice with introduced faults</figcaption></figure><details><summary>What is implemented <span>+</span></summary><div class="detail-grid"><div><h4>The listening workflow</h4><p>Aligned Original/Prepared playback, waveform seeking and local WAV export. Live microphone monitoring starts muted; the AUv2 effect runs inside a compatible recording host.</p></div><div><h4>The engineering</h4><p>Stateful high-pass filtering and linked stereo compression. Live DSP adds smoothed controls and sample-peak protection with 5 ms lookahead. Automated checks cover arbitrary block sizes, transients, stereo image, saved state and latency.</p></div><div><h4>The boundary</h4><p>Built with Codex assistance. AUv2 on macOS; ad-hoc signed, not notarized. No denoising, clipped-audio repair, virtual microphone or LUFS compliance. Listening preference and broader host compatibility still need user validation.</p></div></div></details></article>
-<article class="featured" id="signal-forge"><div class="project-copy"><p class="eyebrow">NEW / SENSOR DATA &amp; VERIFICATION</p><h3>SignalForge</h3><p class="lead">Work with the recording.<br>Keep the useful part.</p><p>Open a microcontroller log, navigate its signal timeline, and isolate a time range to export. Event markers expose missing readings, late arrivals and duplicates without losing the original arrival order.</p><p class="result"><strong>v0.1 · Browser recording workspace.</strong> CSV inspection works in the browser; examples are simulated, and the Python capture utility is tested through virtual serial I/O.</p><p class="stack">JavaScript · Python · CSV · Serial capture</p><div class="project-actions"><a class="text-link" href="https://aaltahms.github.io/signal-forge/">Open recording workspace ↗</a><a class="text-link" href="https://github.com/aaltahms/signal-forge">View source &amp; capture utility ↗</a></div></div><figure><a href="https://aaltahms.github.io/signal-forge/" aria-label="Open the SignalForge recording workspace"><img src="signal-forge.jpg" alt="SignalForge showing ten absent sequence positions, a 1,100 millisecond pause and the corresponding gap in a simulated temperature log" width="1470" height="835" loading="lazy"></a><figcaption>Actual application interface · simulated recording</figcaption></figure><details><summary>What it establishes <span>+</span></summary><div class="detail-grid"><div><h4>The use case</h4><p>Review a microcontroller logger's CSV when readings stop or arrive out of order. Each event keeps the surrounding evidence and can be replayed.</p></div><div><h4>The engineering</h4><p>Wrap-aware sequence tracking, explicit boot segments, late recovery, duplicate detection, replay-prefix counters and portable sessions. One detector serves the browser and Node tests.</p></div><div><h4>The boundary</h4><p>Single-channel recordings with arrival timestamps and a uint32 counter. Simulated examples and virtual serial tests are separate from physical-device validation. Gaps do not independently establish a hardware or network fault.</p></div></div></details></article>
-<article class="featured"><div class="project-copy"><p class="eyebrow">01 / SOFTWARE & SYSTEMS</p><h3>ResolveAI</h3><p class="lead">A clearer path from<br>“it's broken” to evidence.</p><p>A local troubleshooting workbench that brings Mac diagnostics, guided procedures and incident records into one place. Repair experiments run against an owned sample service.</p><div class="stats"><div><strong>12</strong><span>read-only checks</span></div><div><strong>17</strong><span>guided procedures</span></div><div><strong>96</strong><span>passing tests</span></div></div><p class="stack">TypeScript · React · Node.js · SQLite</p><div class="project-actions"><a class="text-link" href="https://resolveai-lab-aymen.aymenraed05.chatgpt.site/">Open hosted incident desk ↗</a><a class="text-link" href="https://github.com/aaltahms/resolveai">View source ↗</a></div><p class="stack">Hosted desk requires authorized sign-in · Mac checks run locally</p></div><figure><img src="resolveai.png" alt="ResolveAI troubleshooting interface with a problem description and suggested investigation" width="1440" height="900"><figcaption>Actual application interface · runs locally</figcaption></figure><details><summary>Inside the project <span>+</span></summary><div class="detail-grid"><div><h4>The design</h4><p>Read-only checks gather device evidence. Guided procedures support investigation, while owner-scoped incident storage and revision checks reject stale updates.</p></div><div><h4>The verification</h4><p>All 96 automated tests passed on the published source checkout. The controlled repair lab separates suggested actions from approved execution and checks the resulting state.</p></div><div><h4>The boundary</h4><p>A portfolio application, not a production support service. The 17 procedures are guided workflows, not 17 additional automated diagnoses.</p></div></div></details></article>
-<article class="featured reverse-lab-feature" id="reverse-lab"><div class="project-copy"><p class="eyebrow">02 / NATIVE SOFTWARE &amp; VERIFICATION</p><h3>ReverseLab</h3><p class="lead">Check a decoder rewrite.</p><p>Compare your C function with a Python rewrite on the same input bytes. Run your files locally, inspect exact disagreements, and save a report you can reopen in the browser. A guided packet example shows the workflow.</p><p class="result">Same packet. Original: <strong>4,660</strong>. Buggy rewrite: <strong>13,330</strong>.</p><p class="stack">C · Python · Clang · REA / Ghidra · JavaScript</p><div class="project-actions"><a class="text-link" href="https://aaltahms.github.io/reverse-lab/">Try the guided example ↗</a><a class="text-link" href="https://aaltahms.github.io/reverse-lab/compare.html">Compare your programs ↗</a><a class="text-link" href="https://github.com/aaltahms/reverse-lab">View source ↗</a></div></div><figure><a href="https://aaltahms.github.io/reverse-lab/" aria-label="Open the decoder comparison"><img src="reverse-lab.jpg" alt="ReverseLab's packet comparison showing a deliberate endian mismatch, exact input bytes and native versus Python outputs" width="1440" height="960" loading="lazy"></a><figcaption>Actual recorded comparison · deliberate endian fault</figcaption></figure><details><summary>How the comparison works <span>+</span></summary><div class="detail-grid"><div><h4>The use case</h4><p>Check a replacement decoder against an executable reference. An asymmetric sequence exposes a byte-order mistake that symmetric sequences would hide.</p></div><div><h4>The verification</h4><p>Frozen candidates passed 7,000 comparisons on 1,000 previously unused inputs per fixture, repeated across builds. The deliberate endian mutant failed 333 new inputs per packet build. Real Ghidra evidence is attached to the stripped packet artifact.</p></div><div><h4>The boundary</h4><p>Three self-authored fixtures with source known during reconstruction, built with Codex assistance. The guided example displays recorded results. Your own C/Python files run through an opt-in local runner: 0–64 input bytes, uint32 output, on macOS/Linux. The hosted page opens saved reports. Programs must be trusted; this is not a security sandbox. Firmware interfaces need an adapter. Sampled agreement is not an equivalence proof.</p></div></div></details></article>
-<div class="project-grid"><article class="project hardware"><p class="eyebrow">03 / DIGITAL HARDWARE</p><div class="circuit" aria-label="16-bit CPU datapath illustration"><span>CONTROL</span><div><span>REGISTERS</span><b>↔</b><span>16-BIT ALU</span></div><span>MEMORY INTERFACE</span></div><h3>16-bit CPU restoration</h3><p>Recovered university VHDL modules, restored integration, and a reproducible simulation suite spanning arithmetic, control and memory operations.</p><p class="result"><strong>278,544</strong> ALU result checks · 3 passing benches</p><details><summary>Restoration notes <span>+</span></summary><p>The 2026 restoration combines recovered 2025 ALU/control source with new integration and tests, developed with Codex assistance. Nine operations and a recovered 15-instruction program are tested. Branch/jump, synthesis and board operation remain unverified. Public source packaging is in progress.</p></details><p class="stack">VHDL · NVC · Self-checking testbenches</p></article>
-<article class="project"><p class="eyebrow">04 / AUTOMATION</p><div class="pipeline" aria-label="Report pipeline"><span>VALIDATE</span><b>→</b><span>TEST</span><b>→</b><span>REPORT</span></div><h3>Incident reporting & CI/CD</h3><p>A compact Python tool that validates incident records and generates reproducible reports, with automated tests and downloadable build artifacts.</p><p class="result"><strong>19</strong> tests · 3 Python versions</p><details><summary>Implementation notes <span>+</span></summary><p>A new, Codex-assisted portfolio implementation inspired by CI/CD coursework. Reports use synthetic records and include mean, median and p90 summaries with sample sizes. GitHub Actions passes; GitLab-hosted execution remains unverified.</p></details><p class="stack">Python · GitHub Actions · GitLab configuration</p><a class="text-link" href="https://github.com/aaltahms/gitlab-cicd-incident-report">View source & pipeline ↗</a></article></div>
-<a class="lab-link" href="https://github.com/aaltahms/hierarchical-6-bit-fpga-adder"><span>ALSO IN THE LAB</span><strong>Hierarchical six-bit FPGA adder</strong><span>8,192 input combinations verified ↗</span></a></section>
-<section id="about" class="about"><div><p class="eyebrow">THE PERSON BEHIND THE PROJECTS</p><h2>Engineering across<br>the boundaries.</h2></div><div><p class="large">I'm studying Engineering Systems & Computing at the University of Guelph, with graduation expected in May 2028.</p><p>My eight-month City of Guelph IT co-op brought me into real support workflows: Windows 11 and Windows 10 devices, account access, deployments and troubleshooting. As a Machine Learning Engineer at Outlier, I review code and explain where implementations succeed or fail.</p><p>That mix shapes my projects: build something useful, inspect the failure cases, and leave enough evidence for someone else to understand how it works.</p><div class="tags"><span>C / C++</span><span>Python</span><span>TypeScript</span><span>Java</span><span>VHDL</span><span>Git</span></div></div></section>
-<section id="coursework" class="coursework"><div class="coursework-heading"><div><p class="eyebrow">ACADEMIC FOUNDATION</p><h2>Software, circuits<br>and the signal between.</h2></div><p>Selected coursework from my Engineering Systems &amp; Computing co-op degree. Completed subjects give context for my projects; the project pages show what I have implemented and tested.</p></div><div class="coursework-grid"><div><p class="course-status">COMPLETED / SOFTWARE</p><h3>Structure &amp; implementation</h3><ul><li>Data Structures <span>CIS*2520</span></li><li>Object-Oriented Programming <span>ENGG*1420</span></li><li>Large-Scale Software Architecture <span>ENGG*4450</span></li></ul></div><div><p class="course-status">COMPLETED / HARDWARE</p><h3>Logic &amp; interfaces</h3><ul><li>Digital Systems Design <span>ENGG*2410</span></li><li>Computer Organization &amp; Design <span>ENGG*3380</span></li><li>Microcomputer Interfacing <span>ENGG*3640</span></li></ul></div><div><p class="course-status">COMPLETED / ANALYSIS</p><h3>Signals &amp; numerical methods</h3><ul><li>Signal Processing <span>ENGG*3390</span></li><li>Numerical Methods <span>MATH*2130</span></li><li>Engineering Systems Analysis <span>ENGG*2400</span></li></ul></div></div><div class="current-study"><strong>Currently studying · Fall 2026</strong><p>Real-Time Systems Design <span>ENGG*4420</span> · Wireless Sensor Networks <span>ENGG*4200</span> · Embedded Reconfigurable Computing Systems <span>ENGG*3050</span></p></div></section>
-<section id="resumes" class="resumes"><div><p class="eyebrow">LET'S BUILD SOMETHING USEFUL</p><h2>Find the right fit.</h2><p>Interested in software, digital hardware and systems opportunities.</p><a class="text-link" href="https://www.linkedin.com/in/aymen-al-tahmschi-605750219/">Connect on LinkedIn ↗</a></div><div class="resume-links"><a href="software-resume.pdf">Software resume <span>PDF ↗</span></a><a href="hardware-resume.pdf">Hardware & verification <span>PDF ↗</span></a><a href="it-systems-resume.pdf">IT & systems resume <span>PDF ↗</span></a></div></section></main><footer><span>© 2026 Aymen Al-Tahmschi</span><a href="https://github.com/aaltahms">GitHub ↗</a><a href="#">Back to top ↑</a></footer></body></html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aymen Al-Tahmschi — Embedded systems &amp; software</title>
+  <meta name="description" content="I build sensor networks, FPGA designs and the software I use to debug them. Start with a two-room wireless leak detector, its hardware demo and the bug that looked like packet loss.">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="canonical" href="https://aaltahms.github.io/">
+  <meta property="og:title" content="Aymen Al-Tahmschi — Embedded systems &amp; software">
+  <meta property="og:description" content="Inside my wireless leak detector, a one-DSP matrix multiplier, an STM32 control loop and a real-time audio tool.">
+  <meta property="og:image" content="https://aaltahms.github.io/assets/preview.png">
+  <meta property="og:image:alt" content="Aymen Al-Tahmschi and a blue ink drawing of a wireless sensor node">
+  <meta property="og:url" content="https://aaltahms.github.io/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="interactions.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="brand" href="#top" aria-label="Aymen Al-Tahmschi, home"><img width="56" height="38" src="assets/mark.svg" alt=""></a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#resumes">Résumés</a>
+      <a class="contact" href="mailto:aaltahms@uoguelph.ca">Get in touch <span aria-hidden="true">↗</span><svg viewBox="0 0 24 24" width="23" height="23" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-name">
+      <div class="intro">
+        <p class="hello">Hi, I’m</p>
+        <h1 id="hero-name">Aymen<br>Al-Tahmschi<span>.</span></h1>
+        <p class="lead">I build wireless sensors, design FPGA circuits and write the software to debug them.</p>
+        <p class="degree">Engineering Systems &amp; Computing at the University of Guelph.</p>
+        <div class="actions">
+          <a class="button" href="#water-leak">See the leak detector <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/aaltahms" class="text-link">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <a href="#water-leak" class="sketch" aria-label="Explore the wireless leak detector, built with an Arduino Uno, XBee radio and water probe">
+        <img src="assets/node.svg" width="660" height="470" alt="Isometric ink drawing of the leak detector’s radio, Arduino and resistive water probe">
+        <span class="radio">XBee radio</span><span class="uno">Arduino Uno</span><span class="probe">Water probe</span>
+      </a>
+    </section>
+    <section id="work" class="wrap" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Selected work</h2>
+        <a class="text-link" href="https://github.com/aaltahms?tab=repositories">All repositories <span aria-hidden="true">↗</span></a>
+      </div>
+      <article id="water-leak" class="feature" aria-labelledby="leak-title">
+        <div class="copy">
+          <p class="overline">01 <span>/</span> Wireless sensing</p>
+          <h3 id="leak-title">Wireless leak detector</h3>
+          <p id="leak-description">Both sensors were right beside my laptop. Why was the dashboard showing bursts of packet loss?</p>
+          <p>The Arduino nodes shared an ID. My receiver was reading two sequence counters as one. I gave each node its own ID, checked the streams separately, then got both probes wet.</p>
+          <p>I integrated the XBee radios and built the Web Serial dashboard. In our team’s demo, watch what happens when we dry just the kitchen probe. The basement alert stays on.</p>
+          <div class="actions">
+            <a class="text-link" href="https://www.youtube.com/watch?v=pDxrRaRuCJU">Bench demo · 2:52 <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/aaltahms/wireless-sensor-network-labs/tree/main/leak-detector">Code &amp; data <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="media" id="water-leak-intro">
+          <div class="showcase">
+            <video controls playsinline preload="none" width="1280" height="720" poster="water-leak/intro.jpg" aria-label="Animated leak detector overview, 15 seconds, silent">
+              <source src="water-leak/intro.mp4" type="video/mp4">
+              <track kind="descriptions" label="English" src="water-leak/overview.vtt" srclang="en">
+              <a href="water-leak/intro.mp4">Download the 15-second overview</a>
+            </video>
+            <img hidden width="900" height="856" src="water-leak/node.jpg" loading="lazy" alt="One of our built nodes on the bench with an Arduino, XBee shield, breadboard LEDs, battery and wired probe">
+          </div>
+          <div class="switches" aria-label="Leak detector media" role="group" hidden>
+            <button aria-pressed="true">Animation · 0:15</button>
+            <button aria-pressed="false">Bench photo</button>
+            <a href="https://www.youtube.com/watch?v=pDxrRaRuCJU&amp;t=126s">Both rooms at 2:06 <span aria-hidden="true">↗</span></a>
+          </div>
+          <noscript><a href="water-leak/node.jpg">See the bench photo</a></noscript>
+        </div>
+        <dl class="results">
+          <div><dt>Leaks located correctly</dt><dd>48<span>/</span>48</dd></div>
+          <div><dt>Simultaneous tests locating both leaks</dt><dd>8<span>/</span>8</dd></div>
+          <div><dt>Median alert time in 24 dip tests</dt><dd>1.19 s</dd></div>
+        </dl>
+      </article>
+
+      <article id="fpga" class="story">
+        <div class="copy">
+          <p class="overline">02 <span>/</span> Digital hardware</p>
+          <h3>FPGA matrix multiplier</h3>
+          <p>We tried four ways to multiply two 3 × 3 matrices on an FPGA. The fastest schedule used just one DSP block.</p>
+          <p>Pipelining let the loop start a product every clock cycle. Latency fell from 79 to 31 cycles, but the logic estimate rose from 50 to 124 lookup tables. Unrolling with partitioned inputs used just 25 lookup tables and finished in 43 cycles.</p>
+          <a class="text-link" href="https://github.com/aaltahms/fpga-design-and-profiling/blob/main/matrix.md">VHDL design &amp; timing notes <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="experiment fpga-chart">
+          <figcaption>Four ways to run the same loop</figcaption>
+          <p class="fine">Vivado HLS estimates at a 10 ns clock target</p>
+          <div class="modes" role="group" aria-label="Compare FPGA schedules by" hidden>
+            <button aria-pressed="true">Cycles</button><button aria-pressed="false">LUTs</button><button aria-pressed="false">DSPs</button>
+          </div>
+          <ol class="bars" aria-live="polite" aria-atomic="true">
+            <li data-values="79 50 1">Baseline <i style="--size:100%"></i><b>79</b></li>
+            <li data-values="31 124 1">Pipeline <i style="--size:39.24%"></i><b>31</b></li>
+            <li data-values="43 50 3">Unroll <i style="--size:54.43%"></i><b>43</b></li>
+            <li data-values="43 25 3">Unroll + partition <i style="--size:54.43%"></i><b>43</b></li>
+          </ol>
+          <p class="chart-note">Pipelining saved 48 cycles per matrix.</p>
+        </figure>
+      </article>
+      <article id="stm32" class="story">
+        <div class="copy">
+          <p class="overline">03 <span>/</span> Real-time control</p>
+          <h3>STM32 temperature controller</h3>
+          <p>With the PID tuning fixed, we increased the gain of a simulated hot-air system by 25%. It peaked sooner, but the estimated time to settle within 2% went from 2.0 to 3.6 seconds.</p>
+          <p>On the STM32F429, one task owned the control loop. USB and display updates ran separately. The board logged zero late cycles in both runs at a 200 ms interval.</p>
+          <a class="text-link" href="https://github.com/aaltahms/stm32-real-time-control">Replay the controller in C <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="experiment control">
+          <figcaption>Faster peak, longer settling time</figcaption>
+          <p class="fine">Output voltage near the 57 °C setpoint · C replay</p>
+          <img width="512" height="212" loading="lazy" src="assets/control.svg" alt="The higher-gain replay peaks at 7.335 volts at 2.2 seconds and oscillates around the reference. The nominal curve peaks at 7.224 volts at 2.8 seconds.">
+          <div class="legend"><span>Nominal gain</span><span>Gain +25%</span></div>
+        </figure>
+      </article>
+      <article id="voiceprep" class="story">
+        <div class="copy">
+          <p class="overline">04 <span>/</span> Audio software</p>
+          <h3>VoicePrep</h3>
+          <p>When I’m comparing two edits of a voice recording, the louder one has an unfair advantage.</p>
+          <p>I built a Mac app and Audio Unit in C++. The app can match average levels and crossfade between edits in 12 ms, so I can switch halfway through a word without losing my place.</p>
+          <div class="actions">
+            <a class="text-link" href="https://github.com/aaltahms/voiceprep/releases/tag/v0.1.0">Mac release <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="voiceprep.png">App screenshot <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="experiment audio">
+          <figcaption>Listen to the same 18 seconds</figcaption>
+          <p class="fine">Added rumble and uneven levels · RMS-matched playback</p>
+          <div class="player" hidden>
+            <div class="wave">
+              <canvas aria-hidden="true"></canvas>
+              <input type="range" min="0" max="18" value="0" step="0.01" aria-label="Playback position" aria-valuetext="0 seconds">
+            </div>
+            <div class="transport">
+              <button class="play" aria-label="Play audio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/></svg></button>
+              <span class="time">0:00</span>
+              <div class="modes" role="group" aria-label="Choose audio version">
+                <button aria-pressed="true">Original</button><button aria-pressed="false">Prepared</button>
+              </div>
+            </div>
+          </div>
+          <p class="audio-links"><a href="assets/original.wav">Original WAV</a> · <a href="assets/prepared.wav">Prepared WAV</a></p>
+          <p class="fine credit">Speech from the <a href="https://www.voiptroubleshooter.com/open_speech/">Open Speech Repository</a>.</p>
+        </figure>
+      </article>
+      <aside class="tools" aria-label="More projects">
+        <h3>Debugging tools</h3>
+        <a id="signal-forge" href="signal-forge/"><strong>SignalForge</strong><span>Find out whether a missing sensor reading arrived late.</span><i aria-hidden="true">↗</i></a>
+        <a id="reverse-lab" href="reverse-lab/"><strong>ReverseLab</strong><span>Catch a byte-order bug in a Python rewrite of a C decoder.</span><i aria-hidden="true">↗</i></a>
+        <a id="resolveai" href="https://github.com/aaltahms/resolveai"><strong>ResolveAI</strong><span>Check an AI diagnosis against the log lines it cites.</span><i aria-hidden="true">↗</i></a>
+      </aside>
+    </section>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div>
+          <h2 id="about-title">About me</h2>
+          <p class="personal">I like the part where the numbers don’t make sense yet.</p>
+          <p>I’m Aymen, an Engineering Systems &amp; Computing co-op student at the University of Guelph. Give me a gap in a sensor log and I’ll want to see the packets on either side of it. That’s how a lot of my tools get started.</p>
+          <p>During eight months in IT at the City of Guelph, I built a troubleshooting agent that ran on the user’s computer. At Outlier, I work as a Machine Learning Engineer. I’ve developed and evaluated speech recognition and conversational AI models across 20+ projects.</p>
+        </div>
+        <div id="resumes">
+          <h2>Résumés</h2>
+          <a href="hardware-resume.pdf">Hardware &amp; verification <span>PDF ↗</span></a>
+          <a href="software-resume.pdf">Software engineering <span>PDF ↗</span></a>
+          <a href="it-systems-resume.pdf">IT &amp; systems <span>PDF ↗</span></a>
+          <p>I’m looking for my next co-op in embedded systems, digital hardware or software engineering.</p>
+          <a class="email" href="mailto:aaltahms@uoguelph.ca">aaltahms@uoguelph.ca <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 Aymen Al-Tahmschi</span>
+    <a href="https://github.com/aaltahms">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/aymen-al-tahmschi-605750219/">LinkedIn ↗</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

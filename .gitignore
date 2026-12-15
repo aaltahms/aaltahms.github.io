@@ -1,0 +1,4 @@
+build/
+.DS_Store
+/STATUS.md
+/voiceprep-preview.html
