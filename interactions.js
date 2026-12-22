@@ -161,7 +161,7 @@ function setUpPlayer() {
     try {
       if (!buffers) await initialise();
       else await context.resume();
-      begin();
+      if (player.closest("dialog[open]")) begin();
     } catch {
       player.hidden = true;
       links.hidden = false;
@@ -180,8 +180,238 @@ function setUpPlayer() {
   });
   film.addEventListener('play', pause);
   window.addEventListener('pagehide', pause);
+  document.addEventListener('stopmedia', pause);
   links.hidden = true;
   player.hidden = false;
   new ResizeObserver(resize).observe(canvas);
 }
 setUpPlayer();
+
+// The board example uses the same unsigned input matrices as the Nexys A7 ROM.
+function matrixDemo() {
+  const lab = document.querySelector('.math');
+  const [a, b, c] = lab.querySelectorAll('.matrices div');
+  const row = i => Math.floor(i / 3);
+  const column = i => i % 3;
+  const A = Array.from({length: 9}, (_, i) => i + 1);
+  const B = [...A].reverse();
+  function terms(i) {
+    return [0, 1, 2].map(k => [A[3 * row(i) + k], B[3 * k + column(i)]]);
+  }
+  function draw(grid, values, clickable = false) {
+    values.forEach((value, i) => {
+      const cell = document.createElement(clickable ? 'button' : 'span');
+      cell.textContent = value;
+      if (clickable) cell.setAttribute('aria-label', 'Row ' + (row(i) + 1) + ', column ' + (column(i) + 1) + ', ' + value);
+      grid.appendChild(cell);
+    });
+  }
+  draw(a, A);
+  draw(b, B);
+  const result = A.map((_, i) => terms(i).reduce((sum, [x,y]) => sum + x*y, 0));
+  draw(c, result, true);
+  const select = choices(c, index => {
+    [...a.children].forEach((el,i) => el.classList.toggle('active', row(i) === row(index)));
+    [...b.children].forEach((el,i) => el.classList.toggle('active', column(i) === column(index)));
+    lab.querySelector('output').textContent = terms(index).map(pair => pair.join(' × ')).join(' + ') + ' = ' + result[index];
+  });
+  select(0);
+  lab.hidden = false;
+}
+
+// Trace the recovered test fixture. These are the nine instructions of the
+// restored datapath, with signed 4-bit immediates and 16-bit wrapping.
+function cpuDemo() {
+  const cpu = document.querySelector('.cpu');
+  const seek = cpu.querySelector('input');
+  const program = ['4305','4402','7B34','C300','C404','4604','8760','8800','0978','7A01','7A10','35A9','5A57','1BA7','CB85'];
+  const reg = new Int16Array(16);
+  const memory = new DataView(new ArrayBuffer(256));
+  const fmt = n => n.toString(16).toUpperCase().padStart(4, '0');
+  const trace = [];
+  function save(message, changedIndex) {
+    trace.push({message, changedIndex, registers: [...reg], words: [0,4,10].map(i => memory.getInt16(i, true))});
+  }
+  save('Reset · All registers and memory start at zero.', -1);
+  program.forEach((code, i) => {
+    const [op, d, s, t] = [...code].map(x => parseInt(x, 16));
+    const x = reg[s], y = reg[t], imm = t < 8 ? t : t - 16;
+    const addr = (x + imm) & 65535;
+    const pc = 'PC ' + fmt(i * 2) + ' · ' + code + ' · ';
+    if (op === 12) {
+      memory.setInt16(addr, reg[d], true);
+      save(pc + 'Stored ' + reg[d] + ' from R' + d + ' at address ' + addr, -1);
+      return;
+    }
+    let operation;
+    switch (op) {
+      case 0: reg[d] = x+y; operation = x + ' + ' + y; break;
+      case 1: reg[d] = x-y; operation = x + ' − ' + y; break;
+      case 2: reg[d] = x&y; operation = x + ' AND ' + y; break;
+      case 3: reg[d] = x|y; operation = x + ' OR ' + y; break;
+      case 4: reg[d] = x+imm; operation = x + ' + ' + imm; break;
+      case 5: reg[d] = x-imm; operation = x + ' − ' + imm; break;
+      case 7: reg[d] = Number(x<y); operation = x + ' < ' + y; break;
+      case 8: reg[d] = memory.getInt16(addr,true); operation = 'Load from address ' + addr; break;
+      default: throw Error('Unsupported instruction in test fixture');
+    }
+    reg[0] = 0;
+    save(pc + operation + ' → R' + d + ' = ' + reg[d], d);
+  });
+  function render(n) {
+    const step = Math.max(0, Math.min(program.length, n));
+    const state = trace[step];
+    seek.value = step;
+    cpu.querySelector('.count').textContent = step + ' / ' + program.length;
+    cpu.querySelector('.operation').textContent = state.message;
+    cpu.querySelector('.registers').replaceChildren(...state.registers.map((value,i) => {
+      const box = document.createElement('span');
+      const name = document.createElement('small');
+      name.textContent = 'R' + i;
+      box.append(name,String(value));
+      if (i === state.changedIndex) box.className = 'changed';
+      return box;
+    }));
+    cpu.querySelector('.memory').textContent = 'RAM  [0] ' + state.words[0] + '  ·  [4] ' + state.words[1] + '  ·  [10] ' + state.words[2] + '   ·   Next PC ' + fmt(step * 2);
+    cpu.querySelector('[data-step="-1"]').disabled = !step;
+    cpu.querySelector('[data-step="1"]').disabled = step === program.length;
+  }
+  cpu.querySelectorAll('button').forEach(button => {
+    button.onclick = () => render(+button.dataset.step ? +seek.value + +button.dataset.step : 0);
+  });
+  seek.oninput = () => render(+seek.value);
+  render(0);
+  cpu.hidden = false;
+}
+
+function catalogue() {
+  const list = document.querySelector('#projects');
+  const projects = [...list.querySelectorAll('.project')];
+  const reader = document.querySelector('#reader');
+  const content = reader.querySelector('.reader-content');
+  const close = reader.querySelector('.close');
+  const next = reader.querySelector('.next');
+  const more = document.querySelector('.more');
+  const filters = document.querySelector('.filters');
+  const status = document.querySelector('#filter-status');
+  const tour = document.querySelector('#board').content.firstElementChild;
+  const nav = document.querySelector('#nav');
+  const menu = document.querySelector('#menu');
+  const inspect = document.querySelector('.inspect');
+  let current, opener, returnURL, selection = 'featured';
+  function toggleNav(show) {
+    menu.setAttribute('aria-expanded', String(show));
+    nav.classList.toggle('open', show);
+  }
+  menu.hidden = false;
+  menu.onclick = () => toggleNav(!nav.classList.contains('open'));
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) toggleNav(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { toggleNav(false); menu.focus(); }
+  });
+  if (typeof reader.showModal !== 'function') return;
+  const buttons = [...filters.querySelectorAll('button')];
+  const choose = choices(filters, i => {
+    selection = buttons[i].dataset.filter;
+    list.dataset.layout = selection;
+    projects.forEach((p, j) => p.hidden = !(selection === 'all' || (selection === 'featured' ? j < 7 : p.dataset.kind === selection)));
+    more.hidden = selection === 'all';
+    status.textContent = projects.filter(p => !p.hidden).length + ' projects visible.';
+    document.querySelector('#work-title').innerHTML = selection === 'featured' ? 'Selected <em>work</em>' : 'Project <em>index</em>';
+  });
+  choose(0);
+  more.firstChild.textContent = 'Browse all ' + projects.length + ' projects ';
+  more.onclick = () => {
+    choose(buttons.length-1);
+    buttons.at(-1).focus({preventScroll:true});
+    document.querySelector('#work').scrollIntoView();
+  };
+  document.body.classList.add('enhanced');
+  inspect.hidden = false;
+  document.querySelector(".board-art").addEventListener("click", () => open("board", inspect));
+  choices(tour.querySelector('.markers'), i => {
+    tour.querySelectorAll('section').forEach((panel,k) => panel.hidden = i !== k);
+  });
+
+  function putBack() {
+    film.pause();
+    document.dispatchEvent(new Event('stopmedia'));
+    if (current && current !== tour) current.append(content.firstElementChild);
+    else content.replaceChildren();
+    current = null;
+  }
+  function dismiss() {
+    if (!reader.open) return;
+    putBack();
+    reader.close();
+    if (opener && opener.isConnected && !opener.closest('[hidden]')) opener.focus({preventScroll:true});
+  }
+  function display(key) {
+    const board = key === 'board';
+    const intro = key === 'water-leak-intro';
+    const item = board ? tour : projects.find(p => p.id === (intro ? 'water-leak' : key));
+    if (!item) { dismiss(); return; }
+    if (current) putBack();
+    current = item;
+    reader.querySelector('.reader-bar span').textContent = board ? 'Board explorer' : item.querySelector('.category').textContent;
+    close.setAttribute('aria-label', board ? 'Close board explorer' : 'Close project');
+    content.replaceChildren(board ? tour : item.querySelector('.case'));
+    next.hidden = board;
+    if (!board) {
+      const matches = projects.filter(p => !p.hidden);
+      const order = matches.includes(item) ? matches : projects;
+      const sibling = order[(order.indexOf(item)+1)%order.length];
+      next.textContent = 'Next · ' + sibling.querySelector('h3').textContent + '  →';
+      next.onclick = () => open(sibling.id);
+    }
+    if (!reader.open) reader.showModal();
+    close.focus({preventScroll:true});
+    reader.scrollTop = 0;
+    if (intro) {
+      selectMedia(0);
+      reader.scrollTop = Math.max(0, film.offsetTop - 76);
+    }
+  }
+  function open(key, source) {
+    if (!reader.open) {
+      opener = source;
+      returnURL = location.href;
+      history.pushState({fromPage:true}, '', '#' + key);
+    } else history.replaceState(history.state, '', '#' + key);
+    display(key);
+  }
+  function exit() {
+    if (history.state?.fromPage) history.back();
+    else {
+      history.replaceState(null,'',returnURL || location.pathname + location.search + (current === tour ? '#top' : '#work'));
+      dismiss();
+      if (!returnURL) document.querySelector(location.hash || '#work')?.scrollIntoView();
+    }
+  }
+  for (const link of [...list.querySelectorAll('.opener'), inspect, ...tour.querySelectorAll('a')]) {
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      open(link.hash.slice(1),link);
+    });
+  }
+  close.onclick = exit;
+  reader.addEventListener('cancel', e => {e.preventDefault(); exit();});
+  reader.addEventListener('click', e => {
+    if (e.target !== reader) return;
+    const rect = reader.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) exit();
+  });
+  function route() {
+    const key = location.hash.slice(1);
+    if (key === 'coursework') document.getElementById(key).open = true;
+    display(key);
+  }
+  window.addEventListener('popstate', route);
+  window.addEventListener('hashchange', () => {if (!reader.open) route()});
+  route();
+}
+matrixDemo();
+cpuDemo();
+catalogue();

@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'build'
 DEMO_DIRS = ['signal-forge', 'reverse-lab']
 REQUIRED = {'work', 'water-leak', 'water-leak-intro', 'fpga', 'stm32', 'voiceprep',
-            'signal-forge', 'reverse-lab', 'about', 'resumes'}
+            'signal-forge', 'reverse-lab', 'about', 'resumes', 'cpu', 'board',
+            'experience', 'coursework', 'cruise', 'resolveai', 'refrigeration', 'acquisition'}
 
 
 class Page(HTMLParser):
